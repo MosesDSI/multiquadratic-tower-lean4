@@ -1,6 +1,7 @@
 # Universal $k$-Generator Multiquadratic Ordered-Field Tower in Zero-Axiom Lean 4
 
 [![8-Gate Zero-Axiom Audit](https://github.com/MosesDSI/multiquadratic-tower-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/MosesDSI/multiquadratic-tower-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25770167.svg)](https://doi.org/10.5281/zenodo.25770167)
 
 **Self-contained, zero-Mathlib, zero-axiom Lean 4 (`v4.33.1`) formalization** of the universal $k$-generator multiquadratic ordered-field tower $\mathbb{Q}(\sqrt{d_1}, \dots, \sqrt{d_k})$ (`MultiQuad ds hind`), constructed inductively from pure additive `Nat` arithmetic—with **zero `propext`**, **zero `Classical.choice`**, **zero `Quot.sound`**, **zero `sorry`**, **zero `ℝ`**, and **zero truncating `Nat` subtraction, division, or modulo (`NatOps`)** across the **entire transitive dependency closure** (including Lean core `Init`).
 
@@ -16,7 +17,7 @@
 |---|---|---|---|
 | **0. Umbrella Monograph** | [`MosesDSI/primitive-reflexivity-lean4`](https://github.com/MosesDSI/primitive-reflexivity-lean4) | Broad Primitive Reflexivity paper formalization (Lean 4 + Mathlib) | Originating discrete-first framework, Wave-Trap `(30, 33)` architecture, and initial `OrderObstruction.lean` ($\mathbb{Q}(\sqrt{2})$). |
 | **1. Concrete 2D/4D Baseline** | [`MosesDSI/ordered-rational-pairs-lean4`](https://github.com/MosesDSI/ordered-rational-pairs-lean4) ([DOI `10.5281/zenodo.25766605`](https://doi.org/10.5281/zenodo.25766605)) | Explicit 2D `QPair` $\mathbb{Q}(\sqrt{d})$ & 4D `QQuad` $\mathbb{Q}(\sqrt{30},\sqrt{33})$ (`978` consts, `0` axioms, `0` `NatOps`, 6 gates) | Isolates the zero-axiom core from Volume 0 with explicit formulas, `N4` decidability, $V_4$ symmetry, and 4D $\not\to$ 2D $\not\to$ 1D obstructions. Best hands-on entry point. |
-| **2. Universal $k$-Generator Tower *(this repo)*** | **`MosesDSI/multiquadratic-tower-lean4`** | Universal inductive tower $\mathbb{Q}(\sqrt{d_1},\dots,\sqrt{d_k})$ (`1,177` target / `1,340` transitive consts, `0` axioms, `0` transitive `NatOps`, **8 gates**) | Generalizes Volume 1 for all $k \ge 1$ via `OrderedSetoidField` + `QExt`, Besicovitch induction, $(\mathbb{Z}/2)^k$ Galois group, stronger $\mathbb{Q}$-anchored obstruction (8D `[2,3,5]` & `[30,33]`), and hardened 8-gate audit. |
+| **2. Universal $k$-Generator Tower *(this repo)*** | **`MosesDSI/multiquadratic-tower-lean4`** ([DOI `10.5281/zenodo.25770167`](https://doi.org/10.5281/zenodo.25770167)) | Universal inductive tower $\mathbb{Q}(\sqrt{d_1},\dots,\sqrt{d_k})$ (`1,177` target / `1,340` transitive consts, `0` axioms, `0` transitive `NatOps`, **8 gates**) | Generalizes Volume 1 for all $k \ge 1$ via `OrderedSetoidField` + `QExt`, Besicovitch induction, $(\mathbb{Z}/2)^k$ Galois group, stronger $\mathbb{Q}$-anchored obstruction (8D `[2,3,5]` & `[30,33]`), and hardened 8-gate audit. |
 
 ---
 

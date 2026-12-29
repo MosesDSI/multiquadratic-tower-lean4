@@ -7,6 +7,14 @@ authors:
     given-names: "Jonathon"
     alias: "MosesDSI"
 repository-code: "https://github.com/MosesDSI/multiquadratic-tower-lean4"
+doi: "10.5281/zenodo.25770167"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25770167"
+    description: "Zenodo version DOI (v3.0.0-multiquadratic-tower-zero-axiom)"
+  - type: doi
+    value: "10.5281/zenodo.25770166"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 version: "3.0.0"
 date-released: "2026-12-29"
