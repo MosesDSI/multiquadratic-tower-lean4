@@ -1,0 +1,22 @@
+﻿=== positive control: NatOpsControl (must flag sampleNatSub)
+== NatOpsControl: 1 declarations scanned, 0 allowed, 1 unallowed Nat sub/div/mod
+   HIT      NatOpsControl.sampleNatSub Nat-operator HSub.hSub
+exit 1
+=== MultiquadraticTower.Core, no --allow
+== MultiquadraticTower.Core: 273 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== MultiquadraticTower.QRat, no --allow
+== MultiquadraticTower.QRat: 150 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== MultiquadraticTower.OrderedSetoidField, no --allow
+== MultiquadraticTower.OrderedSetoidField: 214 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== MultiquadraticTower.QExt, no --allow
+== MultiquadraticTower.QExt: 215 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== MultiquadraticTower.MultiQuad, no --allow
+== MultiquadraticTower.MultiQuad: 231 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== MultiquadraticTower.TowerObstruction, no --allow
+== MultiquadraticTower.TowerObstruction: 94 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0

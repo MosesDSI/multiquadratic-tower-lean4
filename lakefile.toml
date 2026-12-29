@@ -1,0 +1,17 @@
+name = "VerifyMultiquadraticTower"
+defaultTargets = ["MultiquadraticTower"]
+
+[[lean_lib]]
+name = "MultiquadraticTower"
+roots = [
+  "MultiquadraticTower.Core",
+  "MultiquadraticTower.QRat",
+  "MultiquadraticTower.OrderedSetoidField",
+  "MultiquadraticTower.QExt",
+  "MultiquadraticTower.MultiQuad",
+  "MultiquadraticTower.TowerObstruction"
+]
+
+[[lean_lib]]
+name = "NatOpsControl"
+roots = ["NatOpsControl"]

@@ -1,0 +1,9 @@
+﻿=== lake env lean AuditTower.lean
+MultiquadraticTower.Core: 273 constants, with axioms: 0
+MultiquadraticTower.QRat: 150 constants, with axioms: 0
+MultiquadraticTower.OrderedSetoidField: 214 constants, with axioms: 0
+MultiquadraticTower.QExt: 215 constants, with axioms: 0
+MultiquadraticTower.MultiQuad: 231 constants, with axioms: 0
+MultiquadraticTower.TowerObstruction: 94 constants, with axioms: 0
+TOTAL: 1177 constants, with axioms: 0
+exit 0

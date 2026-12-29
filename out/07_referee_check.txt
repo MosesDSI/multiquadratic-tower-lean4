@@ -1,0 +1,196 @@
+﻿=== lake env lean --trust=0 RefereeCheck.lean
+MultiquadraticTower.QExt : (F : MultiquadraticTower.OrderedSetoidField) →
+  (d : Nat) → F.NoFieldSqrt d → MultiquadraticTower.OrderedSetoidField
+'MultiquadraticTower.QExt' does not depend on any axioms
+MultiquadraticTower.noFieldSqrt_lift : ∀ (F : MultiquadraticTower.OrderedSetoidField) {a b : Nat}
+  (hna : F.NoFieldSqrt a), F.NoFieldSqrt b → F.NoFieldSqrt (a * b) → (MultiquadraticTower.QExt F a hna).NoFieldSqrt b
+'MultiquadraticTower.noFieldSqrt_lift' does not depend on any axioms
+MultiquadraticTower.MultiQuad : (ds : List Nat) →
+  MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds → MultiquadraticTower.OrderedSetoidField
+'MultiquadraticTower.MultiQuad' does not depend on any axioms
+@MultiquadraticTower.noFieldSqrt_multiQuad : ∀ {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds) {b : Nat},
+  MultiquadraticTower.IndepList MultiquadraticTower.QRatField (b :: ds) →
+    (MultiquadraticTower.MultiQuad ds hind).NoFieldSqrt b
+'MultiquadraticTower.noFieldSqrt_multiQuad' does not depend on any axioms
+MultiquadraticTower.noFieldSqrt_removeIdx : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat} {d' : Nat}
+  (hind : MultiquadraticTower.IndepList F ds) (idx : MultiquadraticTower.ListIdx ds d'),
+  (MultiquadraticTower.MultiQuadOver F (MultiquadraticTower.removeIdx ds idx) ⋯).NoFieldSqrt d'
+'MultiquadraticTower.noFieldSqrt_removeIdx' does not depend on any axioms
+MultiquadraticTower.enumMasks_length : ∀ (ds : List Nat),
+  (MultiquadraticTower.enumMasks ds).length = MultiquadraticTower.towerDim ds.length
+'MultiquadraticTower.enumMasks_length' does not depend on any axioms
+MultiquadraticTower.galoisAuto_comp : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) (m1 m2 : MultiquadraticTower.SignMask ds),
+  (MultiquadraticTower.compAuto (MultiquadraticTower.galoisAuto F hind m1)
+        (MultiquadraticTower.galoisAuto F hind m2)).eq
+    (MultiquadraticTower.galoisAuto F hind (MultiquadraticTower.maskXor m1 m2))
+'MultiquadraticTower.galoisAuto_comp' does not depend on any axioms
+MultiquadraticTower.galoisAuto_involutive : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) (m : MultiquadraticTower.SignMask ds),
+  (MultiquadraticTower.compAuto (MultiquadraticTower.galoisAuto F hind m) (MultiquadraticTower.galoisAuto F hind m)).eq
+    (MultiquadraticTower.idAuto (MultiquadraticTower.MultiQuadOver F ds hind))
+'MultiquadraticTower.galoisAuto_involutive' does not depend on any axioms
+MultiquadraticTower.galoisAuto_comm : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) (m1 m2 : MultiquadraticTower.SignMask ds),
+  (MultiquadraticTower.compAuto (MultiquadraticTower.galoisAuto F hind m1)
+        (MultiquadraticTower.galoisAuto F hind m2)).eq
+    (MultiquadraticTower.compAuto (MultiquadraticTower.galoisAuto F hind m2) (MultiquadraticTower.galoisAuto F hind m1))
+'MultiquadraticTower.galoisAuto_comm' does not depend on any axioms
+MultiquadraticTower.galoisAuto_injective : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) {m1 m2 : MultiquadraticTower.SignMask ds},
+  (MultiquadraticTower.galoisAuto F hind m1).eq (MultiquadraticTower.galoisAuto F hind m2) → m1 = m2
+'MultiquadraticTower.galoisAuto_injective' does not depend on any axioms
+MultiquadraticTower.phantomMiddle_flips_gen : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) {d' : Nat} (idx : MultiquadraticTower.ListIdx ds d'),
+  (MultiquadraticTower.MultiQuadOver F ds hind).eq
+    ((MultiquadraticTower.phantomMiddle F hind).fn (MultiquadraticTower.genOfIdx F hind idx))
+    ((MultiquadraticTower.MultiQuadOver F ds hind).neg (MultiquadraticTower.genOfIdx F hind idx))
+'MultiquadraticTower.phantomMiddle_flips_gen' does not depend on any axioms
+MultiquadraticTower.phantomMiddle_fixes_pair_prod : ∀ (F : MultiquadraticTower.OrderedSetoidField) {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList F ds) {d1 d2 : Nat} (i : MultiquadraticTower.ListIdx ds d1)
+  (j : MultiquadraticTower.ListIdx ds d2),
+  (MultiquadraticTower.MultiQuadOver F ds hind).eq
+    ((MultiquadraticTower.phantomMiddle F hind).fn
+      ((MultiquadraticTower.MultiQuadOver F ds hind).mul (MultiquadraticTower.genOfIdx F hind i)
+        (MultiquadraticTower.genOfIdx F hind j)))
+    ((MultiquadraticTower.MultiQuadOver F ds hind).mul (MultiquadraticTower.genOfIdx F hind i)
+      (MultiquadraticTower.genOfIdx F hind j))
+'MultiquadraticTower.phantomMiddle_fixes_pair_prod' does not depend on any axioms
+MultiquadraticTower.qext_no_order_retraction : ∀ (F : MultiquadraticTower.OrderedSetoidField) {d : Nat}
+  (hnd : F.NoFieldSqrt d),
+  ¬∃ r,
+      (∀ (x y : (MultiquadraticTower.QExt F d hnd).K), (MultiquadraticTower.QExt F d hnd).lt x y → F.le (r x) (r y)) ∧
+        ∀ (q : F.K), F.eq (r (MultiquadraticTower.ExtPair.emb F q)) q
+'MultiquadraticTower.qext_no_order_retraction' does not depend on any axioms
+MultiquadraticTower.no_qrat_anchored_monotone_of_missing_sqrt : ∀
+  (K_full K_sub : MultiquadraticTower.OrderedSetoidField) {d : Nat} (g : K_full.K),
+  K_full.Pos g →
+    K_full.eq (K_full.mul g g) (K_full.ofNat d) →
+      K_sub.NoFieldSqrt d →
+        ¬∃ r,
+            (∀ (x y : K_full.K), K_full.lt x y → K_sub.le (r x) (r y)) ∧
+              ∀ (q : MultiquadraticTower.QRat), K_sub.eq (r (K_full.ofQRat q)) (K_sub.ofQRat q)
+'MultiquadraticTower.no_qrat_anchored_monotone_of_missing_sqrt' does not depend on any axioms
+@MultiquadraticTower.multiQuad_no_order_retraction_step : ∀ {d : Nat} {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList MultiquadraticTower.QRatField (d :: ds)),
+  ¬∃ r,
+      (∀ (x y : (MultiquadraticTower.MultiQuad (d :: ds) hind).K),
+          (MultiquadraticTower.MultiQuad (d :: ds) hind).lt x y → (MultiquadraticTower.MultiQuad ds ⋯).le (r x) (r y)) ∧
+        ∀ (q : (MultiquadraticTower.MultiQuadOver MultiquadraticTower.QRatField ds ⋯).K),
+          (MultiquadraticTower.MultiQuad ds ⋯).eq (r (MultiquadraticTower.embStep MultiquadraticTower.QRatField hind q))
+            q
+'MultiquadraticTower.multiQuad_no_order_retraction_step' does not depend on any axioms
+@MultiquadraticTower.multiQuad_no_qrat_anchored_collapse_dropAny : ∀ {ds : List Nat} {d' : Nat}
+  (hind : MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds) (idx : MultiquadraticTower.ListIdx ds d'),
+  ¬∃ r,
+      (∀ (x y : (MultiquadraticTower.MultiQuad ds hind).K),
+          (MultiquadraticTower.MultiQuad ds hind).lt x y →
+            (MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx ds idx) ⋯).le (r x) (r y)) ∧
+        ∀ (q : MultiquadraticTower.QRat),
+          (MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx ds idx) ⋯).eq
+            (r ((MultiquadraticTower.MultiQuad ds hind).ofQRat q))
+            ((MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx ds idx) ⋯).ofQRat q)
+'MultiquadraticTower.multiQuad_no_qrat_anchored_collapse_dropAny' does not depend on any axioms
+@MultiquadraticTower.multiQuad_no_order_retraction_to_QRat : ∀ {d : Nat} {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList MultiquadraticTower.QRatField (d :: ds)),
+  ¬∃ r,
+      (∀ (x y : (MultiquadraticTower.MultiQuad (d :: ds) hind).K),
+          (MultiquadraticTower.MultiQuad (d :: ds) hind).lt x y → MultiquadraticTower.QRatField.le (r x) (r y)) ∧
+        ∀ (q : MultiquadraticTower.QRat), (r ((MultiquadraticTower.MultiQuad (d :: ds) hind).ofQRat q)).eq q
+'MultiquadraticTower.multiQuad_no_order_retraction_to_QRat' does not depend on any axioms
+@MultiquadraticTower.multiQuad_no_cross_monotone : ∀ {ds1 ds2 : List Nat} {d' : Nat}
+  (h1 : MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds1)
+  (h2 : MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds2) (idx : MultiquadraticTower.ListIdx ds1 d'),
+  MultiquadraticTower.IndepList MultiquadraticTower.QRatField (d' :: ds2) →
+    ¬∃ r,
+        (∀ (x y : (MultiquadraticTower.MultiQuad ds1 h1).K),
+            (MultiquadraticTower.MultiQuad ds1 h1).lt x y → (MultiquadraticTower.MultiQuad ds2 h2).le (r x) (r y)) ∧
+          ∀ (q : MultiquadraticTower.QRat),
+            (MultiquadraticTower.MultiQuad ds2 h2).eq (r ((MultiquadraticTower.MultiQuad ds1 h1).ofQRat q))
+              ((MultiquadraticTower.MultiQuad ds2 h2).ofQRat q)
+'MultiquadraticTower.multiQuad_no_cross_monotone' does not depend on any axioms
+@MultiquadraticTower.multiQuad_countable_injection_into_QRat : ∀ {ds : List Nat}
+  (hind : MultiquadraticTower.IndepList MultiquadraticTower.QRatField ds),
+  ∃ f, ∀ (x y : (MultiquadraticTower.MultiQuad ds hind).K), (f x).eq (f y) → x = y
+'MultiquadraticTower.multiQuad_countable_injection_into_QRat' does not depend on any axioms
+MultiquadraticTower.no_cross_Q30_to_Q33 : ¬∃ r,
+    (∀ (x y : (MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).K),
+        (MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).lt x y →
+          (MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).le (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat),
+        (MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).eq
+          (r ((MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).ofQRat q))
+          ((MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).ofQRat q)
+'MultiquadraticTower.no_cross_Q30_to_Q33' does not depend on any axioms
+MultiquadraticTower.no_cross_Q33_to_Q30 : ¬∃ r,
+    (∀ (x y : (MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).K),
+        (MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).lt x y →
+          (MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).le (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat),
+        (MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).eq
+          (r ((MultiquadraticTower.MultiQuad [33] MultiquadraticTower.indepList_33).ofQRat q))
+          ((MultiquadraticTower.MultiQuad [30] MultiquadraticTower.indepList_30).ofQRat q)
+'MultiquadraticTower.no_cross_Q33_to_Q30' does not depend on any axioms
+MultiquadraticTower.no_collapse_8D_to_4D_drop2 : ¬∃ r,
+    (∀ (x y : MultiquadraticTower.Q_2_3_5.K),
+        MultiquadraticTower.Q_2_3_5.lt x y →
+          (MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here)
+                ⋯).le
+            (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat),
+        (MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here) ⋯).eq
+          (r (MultiquadraticTower.Q_2_3_5.ofQRat q))
+          ((MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here)
+                ⋯).ofQRat
+            q)
+'MultiquadraticTower.no_collapse_8D_to_4D_drop2' does not depend on any axioms
+MultiquadraticTower.no_collapse_8D_to_4D_drop3 : ¬∃ r,
+    (∀ (x y : MultiquadraticTower.Q_2_3_5.K),
+        MultiquadraticTower.Q_2_3_5.lt x y →
+          (MultiquadraticTower.MultiQuad
+                (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there) ⋯).le
+            (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat),
+        (MultiquadraticTower.MultiQuad (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there)
+              ⋯).eq
+          (r (MultiquadraticTower.Q_2_3_5.ofQRat q))
+          ((MultiquadraticTower.MultiQuad
+                (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there) ⋯).ofQRat
+            q)
+'MultiquadraticTower.no_collapse_8D_to_4D_drop3' does not depend on any axioms
+MultiquadraticTower.no_collapse_8D_to_4D_drop5 : ¬∃ r,
+    (∀ (x y : MultiquadraticTower.Q_2_3_5.K),
+        MultiquadraticTower.Q_2_3_5.lt x y →
+          (MultiquadraticTower.MultiQuad
+                (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there.there) ⋯).le
+            (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat),
+        (MultiquadraticTower.MultiQuad
+              (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there.there) ⋯).eq
+          (r (MultiquadraticTower.Q_2_3_5.ofQRat q))
+          ((MultiquadraticTower.MultiQuad
+                (MultiquadraticTower.removeIdx [2, 3, 5] MultiquadraticTower.ListIdx.here.there.there) ⋯).ofQRat
+            q)
+'MultiquadraticTower.no_collapse_8D_to_4D_drop5' does not depend on any axioms
+MultiquadraticTower.no_collapse_8D_to_1D : ¬∃ r,
+    (∀ (x y : MultiquadraticTower.Q_2_3_5.K),
+        MultiquadraticTower.Q_2_3_5.lt x y → MultiquadraticTower.QRatField.le (r x) (r y)) ∧
+      ∀ (q : MultiquadraticTower.QRat), (r (MultiquadraticTower.Q_2_3_5.ofQRat q)).eq q
+'MultiquadraticTower.no_collapse_8D_to_1D' does not depend on any axioms
+MultiquadraticTower.galois_2_3_5_card : (MultiquadraticTower.enumMasks [2, 3, 5]).length = 8
+'MultiquadraticTower.galois_2_3_5_card' does not depend on any axioms
+MultiquadraticTower.density_needed : ∃ emb r,
+  (∀ (x y : Nat × Bool),
+      MultiquadraticTower.NatLt x.fst y.fst ∨ x.fst = y.fst ∧ x.snd = false ∧ y.snd = true →
+        MultiquadraticTower.NatLt (r x) (r y) ∨ r x = r y) ∧
+    (∀ (n : Nat), r (emb n) = n) ∧ ∃ g, ∀ (n : Nat), emb n ≠ g
+'MultiquadraticTower.density_needed' does not depend on any axioms
+MultiquadraticTower.ext_retract_needed : ∀ (F : MultiquadraticTower.OrderedSetoidField) {d : Nat}
+  (hnd : F.NoFieldSqrt d),
+  ∃ r, ∀ (x y : (MultiquadraticTower.QExt F d hnd).K), (MultiquadraticTower.QExt F d hnd).lt x y → F.le (r x) (r y)
+'MultiquadraticTower.ext_retract_needed' does not depend on any axioms
+MultiquadraticTower.ext_mono_needed : ∀ (F : MultiquadraticTower.OrderedSetoidField) {d : Nat} (hnd : F.NoFieldSqrt d),
+  ∃ r, ∀ (q : F.K), F.eq (r (MultiquadraticTower.ExtPair.emb F q)) q
+'MultiquadraticTower.ext_mono_needed' does not depend on any axioms
+exit 0

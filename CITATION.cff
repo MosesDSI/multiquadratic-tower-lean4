@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Universal k-Generator Multiquadratic Ordered-Field Tower in Zero-Axiom Lean 4"
+message: "If you reference this Lean 4 formalization or its 8-gate zero-axiom verification bundle, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Pearson"
+    given-names: "Jonathon"
+    alias: "MosesDSI"
+repository-code: "https://github.com/MosesDSI/multiquadratic-tower-lean4"
+license: MIT
+version: "3.0.0"
+date-released: "2026-12-29"
+keywords:
+  - lean4
+  - zero-axiom
+  - constructive-mathematics
+  - ordered-fields
+  - multiquadratic-fields
+  - besicovitch-theorem
+  - galois-group
+  - order-retraction-obstruction
+  - decidable-order
+abstract: >-
+  A self-contained, zero-Mathlib, zero-axiom Lean 4 (v4.33.1) formalization of
+  the universal k-generator multiquadratic ordered-field tower Q(sqrt(d_1), ...,
+  sqrt(d_k)) for arbitrary multiplicatively independent generator lists, built
+  strictly from finite additive Nat arithmetic with zero propext, zero
+  Classical.choice, zero Quot.sound, zero sorry, and zero truncating Nat
+  subtraction/division/modulo across the entire 1,340-constant transitive
+  dependency closure (1,177 target constants + 163 Init constants across 5 Init
+  modules). Establishes a single parametric QExt step over a universe-0
+  OrderedSetoidField interface, bundled Besicovitch induction, exact (Z/2)^k
+  Galois sign-flip automorphisms with universal Phantom Middle, constructive
+  Cantor countability at every depth k, and a universal Q-anchored monotone
+  collapse obstruction instantiated on Q(sqrt(30), sqrt(33)) and 8D
+  Q(sqrt(2), sqrt(3), sqrt(5)), audited via 8 automated gates including
+  stock-Lean --trust=0 replay and full transitive-closure NatOps verification.

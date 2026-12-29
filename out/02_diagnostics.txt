@@ -1,0 +1,12 @@
+﻿=== lake env lean MultiquadraticTower\Core.lean
+exit 0
+=== lake env lean MultiquadraticTower\QRat.lean
+exit 0
+=== lake env lean MultiquadraticTower\OrderedSetoidField.lean
+exit 0
+=== lake env lean MultiquadraticTower\QExt.lean
+exit 0
+=== lake env lean MultiquadraticTower\MultiQuad.lean
+exit 0
+=== lake env lean MultiquadraticTower\TowerObstruction.lean
+exit 0

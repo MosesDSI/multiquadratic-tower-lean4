@@ -1,0 +1,162 @@
+VERIFICATION RECORD — VerifyMultiquadraticTower (Universal k-Generator Tower — Frontier #4)
+================================================================================
+Audit Build UTC : 2026-12-29T20:43:58Z (local 2026-12-29T14:43:58-06:00)
+Gates Done UTC  : 2026-12-29T20:53:32Z (local 2026-12-29T14:53:32-06:00)
+Standard: PrimitiveReflexivity/AGENTS.md, "Zero-Axiom Lean 4 Verification & Hygiene Standard"
+(extended to 8 gates: standard 6 gates + Gate 7 zero-trust stock-Lean RefereeCheck.lean --trust=0
++ Gate 8 full transitive dependency & NatOps closure AuditClosure.lean; verified via ./verify_all.ps1).
+
+Files (isolated standalone package ./VerifyMultiquadraticTower):
+  MultiquadraticTower/Core.lean               Pure Nat algebra, additive order (NatLe/NatLt), pow2,
+                                              strong induction, splitDiff, signed difference pairs (DZ)
+  MultiquadraticTower/QRat.lean               Exact unreduced rationals DZ x (denPred + 1), zero Quot,
+                                              zero gcd/div, ordered-field laws, midpoint density, Archimedean
+  MultiquadraticTower/OrderedSetoidField.lean Universe-0 OrderedSetoidField interface (K : Type), Cantor
+                                              pairing/encoding (pairNat, encodeDZ, encodeQRat), generic
+                                              ring/order/halving/Archimedean laws proved once for all F,
+                                              QRatField instance, NoRatSqrt -> QRatField.NoFieldSqrt,
+                                              and constructive rational bisection (bisect / bisect_invariants)
+  MultiquadraticTower/QExt.lean               Single parametric quadratic extension QExt F d hnd over ANY
+                                              OrderedSetoidField F with F.NoFieldSqrt d: field laws,
+                                              3-branch polynomial norm dominance (dominance_mul_lt,
+                                              sq_add_bound_lt/gt, pos_add, mul_pos), decidable posBool/ltBool,
+                                              constructive density over F and QRat, countability preservation,
+                                              Besicovitch lifting lemma (noFieldSqrt_lift), and sign-flip
+                                              field automorphism lifting (FieldAuto / liftAuto)
+  MultiquadraticTower/MultiQuad.lean          Universal k-generator multiquadratic tower MultiQuad ds hind
+                                              over arbitrary generator lists ds : List Nat via bundled
+                                              Besicovitch induction (NonemptySubprod, IndepList, buildTower),
+                                              arbitrary-index generator access & deletion (ListIdx, genOfIdx,
+                                              removeIdx, noFieldSqrt_removeIdx), and exact (Z/2)^k Galois
+                                              automorphism group (SignMask, towerDim, enumMasks_length,
+                                              galoisAuto_comp, _involutive, _comm, _genOfIdx, _injective,
+                                              phantomMiddle_flips_gen, phantomMiddle_fixes_pair_prod)
+  MultiquadraticTower/TowerObstruction.lean   Abstract retraction obstruction (retraction_is_identity,
+                                              no_retraction_if_gap, qext_no_order_retraction), universal
+                                              Q-anchored monotone obstruction
+                                              (no_qrat_anchored_monotone_of_missing_sqrt), universal 2^k to
+                                              2^(k-1), arbitrary-drop, 2^k to 1, and cross-field collapse
+                                              obstructions, constructive Cantor countability at every depth k,
+                                              zero-axiom prime descent (M = 2, 3, 5) instantiating [2], [2, 3],
+                                              Wave-Trap [30, 33] + mutual Q(sqrt 30) <-> Q(sqrt 33) obstruction,
+                                              and 8D Q(sqrt 2, sqrt 3, sqrt 5) (8D to 4D blocked on all 3 drops,
+                                              8D to 1D blocked, 8 Galois automorphisms), plus load-bearing
+                                              negative controls (density_needed, ext_retract_needed, ext_mono_needed)
+
+Package: isolated standalone bare-Lean 4 package (0 Mathlib, set_option genInjectivity false on every structure/inductive).
+Toolchain: leanprover/lean4:v4.33.1 (Lake 5.0.0-src+819816b).
+Build artifacts land strictly in VerifyMultiquadraticTower/.lake.
+
+Raw, unfiltered output of every step is in out/:
+  01_build.txt              fresh `lake build -v` (no .lake or lake-manifest.json existed beforehand)
+  02_diagnostics.txt        `lake env lean FILE` on each of the six modules: every diagnostic emitted
+  03_kernel_audit.txt       AuditTower.lean: collectAxioms on every constant of each module
+  04_kernel_control.txt     AuditControl.lean: positive control for the same collectAxioms call
+  05_lexical.txt            zero_axiom_hygiene.py --selftest, then the six modules + audit/referee files
+  06_natops.txt             zero_axiom_natops.py: NatOpsControl positive control, then each module (no --allow)
+  07_referee_check.txt      `lake env lean --trust=0 RefereeCheck.lean`: zero-trust .olean replay + native #print axioms
+  08_transitive_closure.txt AuditClosure.lean: full BFS over all reachable target + Init constants (axioms & NatOps)
+
+RESULTS
+-------
+Build      exit 0; 8/8 jobs; 0 errors, 0 warnings (02_diagnostics: exit 0 and 0 diagnostics on all 6 files).
+
+Kernel     1177 constants, 0 with axioms:
+             MultiquadraticTower.Core               273 constants, with axioms: 0
+             MultiquadraticTower.QRat               150 constants, with axioms: 0
+             MultiquadraticTower.OrderedSetoidField 214 constants, with axioms: 0
+             MultiquadraticTower.QExt               215 constants, with axioms: 0
+             MultiquadraticTower.MultiQuad          231 constants, with axioms: 0
+             MultiquadraticTower.TowerObstruction    94 constants, with axioms: 0
+           Positive control (AuditControl.lean):
+             Classical.em         -> #[propext, Classical.choice, Quot.sound]
+             funext               -> #[Quot.sound]
+             Nat.add_right_cancel -> #[propext]
+           The kernel audit detects axioms.
+
+Lexical    selftest PASS (14 hits, 14 expected). Scanner exit 1 from AuditControl.lean only.
+             MultiquadraticTower/Core.lean:               FORBIDDEN=0 MACRO=0 REVIEW=0
+             MultiquadraticTower/QRat.lean:               FORBIDDEN=0 MACRO=0 REVIEW=0
+             MultiquadraticTower/OrderedSetoidField.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+             MultiquadraticTower/QExt.lean:               FORBIDDEN=0 MACRO=0 REVIEW=0
+             MultiquadraticTower/MultiQuad.lean:          FORBIDDEN=0 MACRO=0 REVIEW=0
+             MultiquadraticTower/TowerObstruction.lean:   FORBIDDEN=0 MACRO=0 REVIEW=0
+             AuditTower.lean:                             FORBIDDEN=0 MACRO=0 REVIEW=0
+             RefereeCheck.lean:                           FORBIDDEN=0 MACRO=0 REVIEW=0
+             AuditControl.lean:                           FORBIDDEN=2 MACRO=0 REVIEW=0
+
+Natops     Positive control (NatOpsControl, no --allow):
+             1 declaration scanned, 0 allowed, 1 unallowed Nat sub/div/mod
+             (HIT NatOpsControl.sampleNatSub Nat-operator HSub.hSub; exit 1).
+           Target modules (no --allow):
+             MultiquadraticTower.Core:               273 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             MultiquadraticTower.QRat:               150 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             MultiquadraticTower.OrderedSetoidField: 214 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             MultiquadraticTower.QExt:               215 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             MultiquadraticTower.MultiQuad:          231 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             MultiquadraticTower.TowerObstruction:    94 declarations scanned, 0 allowed, 0 unallowed (exit 0)
+             TOTAL:                                 1177 declarations scanned, 0 allowed, 0 unallowed.
+
+Referee    Zero-trust stock-Lean replay (`lake env lean --trust=0 RefereeCheck.lean`, exit 0):
+             All 29 headline theorems and negative controls re-typechecked at --trust=0 with
+             native Lean `#print axioms` reporting "does not depend on any axioms" (29 / 29).
+             (Note: upstream leanprover/lean4checker currently tracks v4.29.0-rc8, not v4.33.1;
+              full zero-trust .olean replay is executed directly via Lean 4's --trust=0 flag.)
+
+Closure    Full transitive BFS (`AuditClosure.lean`, exit 0):
+             TARGET_CONSTANTS:         1177
+             TRANSITIVE_CLOSURE_TOTAL: 1340
+             EXTERNAL_CONSTANTS_COUNT:  163
+             EXTERNAL_MODULES_COUNT:      5 (Init.Core, Init.Data.Bool, Init.Data.Nat.Basic,
+                                             Init.Prelude, Init.SizeOf)
+             TRANSITIVE_AXIOM_HITS:       0
+             TRANSITIVE_NATOP_HITS:       0 (not a single reachable Init constant uses Nat sub/div/mod/pred)
+
+TCB        "0 axioms ([])" means zero external axioms beyond Lean 4's core Dependent Type Theory
+           (Calculus of Inductive Constructions) and the Lean 4 v4.33.1 kernel implementation.
+           See STATEMENT_AUDIT.md for verbatim theorem signatures and setoid disclosures.
+
+HAND REVIEW
+-----------
+All six target modules and AuditTower.lean:
+  0 FORBIDDEN, 0 MACRO, 0 REVIEW, 0 NatOps hits (no exceptions or --allow lists used).
+AuditControl.lean FORBIDDEN L6 [Classical], [funext]:
+  quoted constant names (`Classical.em, `funext) passed to collectAxioms in the positive control;
+  not uses. OK.
+
+KEY VERIFIED THEOREMS
+---------------------
+- Parametric OrderedSetoidField & QExt (Proved Once for Any Depth):
+    OrderedSetoidField (K : Type), QRatField, bisect_invariants,
+    ExtPair.dominance_mul_lt, ExtPair.sq_add_bound_lt / _gt, ExtPair.pos_add, ExtPair.mul_pos,
+    ExtPair.ltBool_true_iff, ExtPair.ext_dense_base, ExtPair.ext_dense_qrat, ExtPair.encode_inj,
+    QExt, noFieldSqrt_lift (Besicovitch lifting lemma), FieldAuto, liftAuto, liftAuto_comp,
+    liftAuto_id, liftAuto_gen_false, liftAuto_gen_true.
+- Universal k-Generator Tower & (Z/2)^k Galois Automorphism Group:
+    NonemptySubprod, IndepList, indepList_swap, indepList_mul_head, buildTower, MultiQuadOver,
+    MultiQuad, noFieldSqrt_multiQuadOver, noFieldSqrt_multiQuad, ListIdx, removeIdx,
+    indepList_bring_front, noFieldSqrt_removeIdx, genOfIdx, genOfIdx_sq, genOfIdx_pos,
+    SignMask, towerDim, enumMasks_length, galoisAuto, galoisAuto_id, galoisAuto_comp,
+    galoisAuto_involutive, galoisAuto_comm, galoisAuto_genOfIdx, galoisAuto_injective,
+    phantomMiddle, phantomMiddle_flips_gen, phantomMiddle_fixes_pair_prod.
+- Universal Order-Retraction & Q-Anchored Collapse Obstructions + Prime Descent Instances:
+    retraction_is_identity, no_retraction_if_gap, qext_no_order_retraction,
+    no_qrat_anchored_monotone_of_missing_sqrt,
+    multiQuad_no_order_retraction_step, multiQuad_no_qrat_anchored_collapse_dropAny,
+    multiQuad_no_order_retraction_to_QRat, multiQuad_no_cross_monotone,
+    multiQuad_countable_injection_into_QRat,
+    noRatSqrt_of_prime_descent, noRatSqrt_two_mul_odd, noRatSqrt_three_mul_non3, noRatSqrt_5,
+    indepList_2, indepList_30, indepList_33, indepList_2_3, indepList_30_33, indepList_2_3_5,
+    Q_30_33, Q_2_3_5, no_cross_Q30_to_Q33, no_cross_Q33_to_Q30,
+    no_collapse_8D_to_4D_drop2, no_collapse_8D_to_4D_drop3, no_collapse_8D_to_4D_drop5,
+    no_collapse_8D_to_1D, galois_2_3_5_card,
+    and negative controls density_needed, ext_retract_needed, ext_mono_needed.
+
+VERDICT
+-------
+MultiquadraticTower.Core               zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
+MultiquadraticTower.QRat               zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
+MultiquadraticTower.OrderedSetoidField zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
+MultiquadraticTower.QExt               zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
+MultiquadraticTower.MultiQuad          zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
+MultiquadraticTower.TowerObstruction   zero-axiom VERIFIED (all 6 gates clean, 0 exceptions)
