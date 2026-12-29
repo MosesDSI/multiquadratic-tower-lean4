@@ -11,13 +11,14 @@
 
 ---
 
-## Series Map (How the Three Lean 4 Repositories Fit Together)
+## Series Map (4-Volume Lean 4 Architecture)
 
 | Volume | Repository | Scope & Footprint | How It Connects |
 |---|---|---|---|
 | **0. Umbrella Monograph** | [`MosesDSI/primitive-reflexivity-lean4`](https://github.com/MosesDSI/primitive-reflexivity-lean4) | Broad Primitive Reflexivity paper formalization (Lean 4 + Mathlib) | Originating discrete-first framework, Wave-Trap `(30, 33)` architecture, and initial `OrderObstruction.lean` ($\mathbb{Q}(\sqrt{2})$). |
 | **1. Concrete 2D/4D Baseline** | [`MosesDSI/ordered-rational-pairs-lean4`](https://github.com/MosesDSI/ordered-rational-pairs-lean4) ([DOI `10.5281/zenodo.25766605`](https://doi.org/10.5281/zenodo.25766605)) | Explicit 2D `QPair` $\mathbb{Q}(\sqrt{d})$ & 4D `QQuad` $\mathbb{Q}(\sqrt{30},\sqrt{33})$ (`978` consts, `0` axioms, `0` `NatOps`, 6 gates) | Isolates the zero-axiom core from Volume 0 with explicit formulas, `N4` decidability, $V_4$ symmetry, and 4D $\not\to$ 2D $\not\to$ 1D obstructions. Best hands-on entry point. |
 | **2. Universal $k$-Generator Tower *(this repo)*** | **`MosesDSI/multiquadratic-tower-lean4`** ([DOI `10.5281/zenodo.25770167`](https://doi.org/10.5281/zenodo.25770167)) | Universal inductive tower $\mathbb{Q}(\sqrt{d_1},\dots,\sqrt{d_k})$ (`1,177` target / `1,340` transitive consts, `0` axioms, `0` transitive `NatOps`, **8 gates**) | Generalizes Volume 1 for all $k \ge 1$ via `OrderedSetoidField` + `QExt`, Besicovitch induction, $(\mathbb{Z}/2)^k$ Galois group, stronger $\mathbb{Q}$-anchored obstruction (8D `[2,3,5]` & `[30,33]`), and hardened 8-gate audit. |
+| **3. Continuum Obstructions vs. Discrete Resolution** | [`MosesDSI/continuum-obstruction-lean4`](https://github.com/MosesDSI/continuum-obstruction-lean4) | Zero-axiom Brouwerian obstructions (`LPO`/`LLPO`/`WLPO`) vs. discrete measurement gap, cut resolution & norm-$1$ Pell contraction (`1,132` target / `1,267` transitive consts, `0` axioms, `0` transitive `NatOps`, **8 gates**) | Proves directly in the kernel *why* continuous-first order, IVT, and LUB completeness cannot pass without non-constructive axioms, contrasted side by side with zero-axiom discrete resolution & non-equilibrium norm conservation. |
 
 ---
 
