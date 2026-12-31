@@ -90,10 +90,10 @@ lake build && lake env lean --trust=0 RefereeCheck.lean
 
 ---
 
-## 4. Authorship & AI-Assistance Statement
+## 4. Authorship, Contributors & Verification Statement
 
-- **Mathematical design & verification standard:** Conceived and directed by Jonathon Pearson (`MosesDSI`)—including the discrete-first ordered-pair / multiquadratic tower architecture without $\mathbb{R}$ or `Quot`, the countable-vs-order collapse obstruction framing, the universal $(\mathbb{Z}/2)^k$ Phantom Middle symmetry, and the zero-axiom / zero-`NatOps` clean-room audit standard.
-- **Role of AI assistance:** Gemini Antigravity was used under the author's direction to draft, refactor, and test Lean 4 proof terms and verification scripts.
+- **Author & Principal Investigator:** **Jonathon Pearson (`MosesDSI`)** — conceived and directed the discrete-first ordered-pair / multiquadratic tower architecture without $\mathbb{R}$ or `Quot`, the countable-vs-order collapse obstruction framing, the universal $(\mathbb{Z}/2)^k$ Phantom Middle symmetry, and the 8-gate zero-axiom / zero-`NatOps` clean-room audit standard.
+- **Formalization Contributor:** **Google Gemini (via Antigravity)** — Lean 4 (`v4.33.1`) proof engineering across all 6 modules, negative controls, and hardened 8-gate clean-room audit automation. See [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).
 - **Ground truth:** No claim relies on trust in an AI or in prose. Every one of the `1,177` constants and the full `1,340`-constant transitive closure is checked directly by the Lean 4 `v4.33.1` kernel with empty axiom footprint (`[]`) and zero transitive `NatOps`, reproducible from scratch via `./verify_all.sh`, `.\verify_all.ps1`, or stock `lake env lean --trust=0 RefereeCheck.lean`.
 
 ## License
